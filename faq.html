@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>FAQ | Teknomen (Pvt) Ltd</title>
+<meta name="description" content="Frequently asked questions about Teknomen's industrial automation, spindle monitoring, VFDs, retrofit systems and support.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="header logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.26/dist/lenis.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ============================================================
+   FAQ PAGE — compact + animated
+   ============================================================ */
+html { width: 100%; margin: 0; padding: 0; overflow-x: hidden; }
+body { width: 100%; max-width: none !important; margin: 0 !important; padding: 0; border: 0; overflow-x: hidden; }
+
+/* --- compact hero --- */
+.faq-hero {
+  padding: clamp(90px, 12vh, 120px) 0 clamp(20px, 3vh, 32px);
+  text-align: center;
+  position: relative;
+  background:
+    radial-gradient(680px 320px at 50% 0%, rgba(74,157,255,.15), transparent 65%),
+    #ffffff;
+  border-bottom: 1px solid #eef2f8;
+}
+.faq-hero .kicker {
+  display: inline-block;
+  margin: 0 auto 12px;
+  opacity: 0;
+  animation: fadeUp .6s ease .05s forwards;
+}
+.faq-hero-title {
+  margin: 0 auto 10px;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: clamp(1.7rem, 3.6vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -.015em;
+  color: #0a1f3c;
+  max-width: 800px;
+  opacity: 0;
+  animation: fadeUp .7s ease .12s forwards;
+}
+.faq-hero-lead {
+  margin: 0 auto;
+  max-width: 560px;
+  color: #5a7191;
+  font-size: clamp(.9rem, 1vw, 1rem);
+  line-height: 1.55;
+  opacity: 0;
+  animation: fadeUp .7s ease .2s forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --- body --- */
+.faq-body {
+  padding: clamp(24px, 4vh, 40px) 0 clamp(30px, 5vh, 50px);
+  background: #fff;
+}
+
+/* --- filter pills --- */
+.faq-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 0 auto clamp(20px, 3vh, 30px);
+  max-width: 900px;
+}
+.faq-filter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid #e1e8f0;
+  background: #fff;
+  color: #4a5568;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: background .25s ease, color .25s ease, border-color .25s ease,
+              transform .25s ease, box-shadow .25s ease;
+}
+.faq-filter:nth-child(1) { animation: pillIn .5s ease .30s forwards; }
+.faq-filter:nth-child(2) { animation: pillIn .5s ease .36s forwards; }
+.faq-filter:nth-child(3) { animation: pillIn .5s ease .42s forwards; }
+.faq-filter:nth-child(4) { animation: pillIn .5s ease .48s forwards; }
+.faq-filter:nth-child(5) { animation: pillIn .5s ease .54s forwards; }
+
+@keyframes pillIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.faq-filter:hover {
+  border-color: #4a9dff;
+  color: #0a2540;
+  transform: translateY(-2px);
+}
+.faq-filter.is-active {
+  background: #0a2540;
+  border-color: #0a2540;
+  color: #fff;
+  box-shadow: 0 10px 22px -10px rgba(10,37,64,.55);
+}
+.faq-filter .badge {
+  font-size: 10.5px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: rgba(0,0,0,.07);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: background .25s ease;
+}
+.faq-filter.is-active .badge {
+  background: rgba(255,255,255,.22);
+}
+
+/* --- grid --- */
+.faq-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+@media (max-width: 1024px) { .faq-list { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px)  { .faq-list { grid-template-columns: 1fr; } }
+
+/* --- item --- */
+.faq-item {
+  background: #fff;
+  border: 1px solid #e8edf5;
+  border-radius: 12px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .35s ease, transform .35s ease,
+              border-color .25s ease, box-shadow .25s ease;
+}
+.faq-item:hover { border-color: #cfe2f8; }
+.faq-item.is-open {
+  border-color: rgba(74,157,255,.4);
+  box-shadow: 0 10px 24px -12px rgba(10,37,64,.2);
+}
+
+.faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 13px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0a1f3c;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  line-height: 1.4;
+  font-family: inherit;
+  transition: color .2s ease;
+}
+.faq-q:hover { color: #0b63d6; }
+.faq-q .q-text { flex: 1 1 auto; }
+.faq-q .plus {
+  flex: none;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: #eef4fb;
+  color: #0a2540;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  transition: background .35s ease, color .35s ease,
+              transform .4s cubic-bezier(.2,.9,.3,1.35);
+}
+.faq-item.is-open .plus {
+  background: #0a2540;
+  color: #fff;
+  transform: rotate(135deg);
+}
+
+.faq-a {
+  height: 0;
+  overflow: hidden;
+  transition: height .35s cubic-bezier(.4,0,.2,1);
+}
+.faq-a-inner {
+  padding: 0 14px 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #4a5568;
+}
+.faq-a-inner a {
+  color: #0b63d6;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(11,99,214,.25);
+}
+.faq-a-inner a:hover { border-bottom-color: #0b63d6; }
+
+/* --- popular badge --- */
+.pop-badge {
+  display: inline-block;
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #4a9dff 0%, #19d38f 100%);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  margin-right: 6px;
+  vertical-align: 1px;
+  box-shadow: 0 2px 6px -2px rgba(74,157,255,.5);
+}
+
+/* --- compact CTA strip --- */
+.faq-cta {
+  padding: 0 0 clamp(30px, 4vh, 50px);
+  background: #fff;
+}
+.faq-cta-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 26px;
+  border-radius: 14px;
+  background:
+    radial-gradient(400px 200px at 5% 20%, rgba(74,157,255,.35), transparent 65%),
+    radial-gradient(400px 200px at 95% 90%, rgba(25,211,143,.28), transparent 65%),
+    linear-gradient(135deg, #0a1f3c 0%, #143c6b 100%);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.06);
+}
+.faq-cta-strip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 25%, transparent 80%);
+          mask-image: radial-gradient(ellipse at center, #000 25%, transparent 80%);
+  pointer-events: none;
+}
+.faq-cta-text {
+  position: relative;
+  z-index: 1;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.faq-cta-text strong {
+  display: block;
+  font-size: 1.05rem;
+  margin-bottom: 2px;
+}
+.faq-cta-text span { color: rgba(219,231,255,.85); }
+.faq-cta-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: none;
+  position: relative;
+  z-index: 1;
+}
+.faq-cta-actions .btn-dark {
+  background: #fff;
+  color: #0a2540;
+  border-color: #fff;
+  padding: 8px 16px;
+  font-size: .85rem;
+}
+.faq-cta-actions .btn-dark:hover { background: #eaf3ff; border-color: #eaf3ff; }
+.faq-cta-actions .btn-ghost {
+  color: #fff;
+  border-color: rgba(255,255,255,.35);
+  padding: 8px 16px;
+  font-size: .85rem;
+}
+.faq-cta-actions .btn-ghost:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.6); }
+
+@media (max-width: 640px) {
+  .faq-hero { padding-top: 100px; }
+  .faq-cta-strip { flex-direction: column; text-align: center; padding: 18px; }
+  .faq-cta-actions { justify-content: center; }
+}
+
+/* --- reduced motion --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+  .faq-hero .kicker, .faq-hero-title, .faq-hero-lead,
+  .faq-filter, .faq-item { opacity: 1 !important; transform: none !important; }
+}
+</style>
+</head>
+<body class="pg-faq">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ HEADER ============ -->
+<header class="nav-bar" id="navBar">
+  <span class="nav-progress" aria-hidden="true"><i id="navProgress"></i></span>
+  <div class="container nav-inner">
+    <a href="index.html" class="logo" aria-label="Teknomen home"><img src="Weblogo.png" alt="Teknomen (Pvt) Ltd" width="1254" height="327"></a>
+    <nav class="nav-links" id="nav" aria-label="Main">
+      <a href="index.html#products">Products</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#process">Process</a>
+      <a href="index.html#clients">Clients</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#quote" class="nav-mobile-cta">Request a quote</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="link-arrow" href="https://wa.me/923156185476" target="_blank" rel="noopener">Ask an engineer</a>
+      <a class="btn btn-dark btn-sm" href="index.html#quote">Request a quote <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ COMPACT HERO ============ -->
+  <section class="faq-hero">
+    <div class="container">
+      <p class="kicker">FAQ</p>
+      <h1 class="faq-hero-title">Questions mills ask us.</h1>
+      <p class="faq-hero-lead">Straight answers from the engineers who design, build and support every system we deliver.</p>
+    </div>
+  </section>
+
+  <!-- ============ FAQ BODY ============ -->
+  <section class="faq-body">
+    <div class="container">
+
+      <!-- filters -->
+      <div class="faq-filters" role="tablist" aria-label="FAQ categories">
+        <button class="faq-filter is-active" data-cat="all"        role="tab" aria-selected="true">All <span class="badge">12</span></button>
+        <button class="faq-filter" data-cat="general"              role="tab" aria-selected="false">General <span class="badge">3</span></button>
+        <button class="faq-filter" data-cat="products"             role="tab" aria-selected="false">Products <span class="badge">3</span></button>
+        <button class="faq-filter" data-cat="installation"         role="tab" aria-selected="false">Installation &amp; Support <span class="badge">3</span></button>
+        <button class="faq-filter" data-cat="commercial"           role="tab" aria-selected="false">Commercial <span class="badge">3</span></button>
+      </div>
+
+      <!-- questions -->
+      <div class="faq-list" id="faqList">
+
+        <!-- General -->
+        <div class="faq-item" data-cat="general">
+          <button class="faq-q" aria-expanded="false">
+            <span class="q-text"><span class="pop-badge">Popular</span>What industries do you serve?</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Mainly textile and spinning mills, plus manufacturing plants, energy and power facilities, packaging lines, pharmaceutical producers and food and beverage operations. Each solution is adapted to the industry&rsquo;s own requirements.</div></div>
+        </div>
+
+        <div class="faq-item" data-cat="general">
+          <button class="faq-q" aria-expanded="false">
+            <span class="q-text">Since when have you been in business?</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Since 1992. Over three decades of engineering on Pakistan&rsquo;s spinning floors — 150+ projects delivered, working with 18 client mills and groups.</div></div>
+        </div>
+
+        <div class="faq-item" data-cat="general">
+          <button class="faq-q" aria-expanded="false">
+            <span class="q-text">What makes Teknomen different?</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">We retrofit before we replace, we keep local engineers on site instead of remote tickets, and we support every system for its whole life — designed, installed and fixed by the same team.</div></div>
+        </div>
+
+        <!-- Products -->
+        <div class="faq-item" data-cat="products">
+          <button class="faq-q" aria-expanded="false">
+            <span class="q-text"><span class="pop-badge">Popular</span>What products do you offer?</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">SpinGuard Pro, FibroTek, Spindle Monitoring System, Industrial USPS, VFDs, Pressure Transmitters, Length &amp; Batch Controllers and Servo Motors &amp; Drives — plus custom PCB and control work when nothing off-the-shelf fits. See <a href="index.html#products">the full range</a>.</div></div>
+        </div>
+
+        <div class="faq-item" data-cat="products">
+          <button class="faq-q" aria-expanded="false">
+            <span class="q-text">What is SpinGuard Pro?</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">SpinGuard Pro is our spindle monitoring and automation system for EJM and FA ring spinning frames. It adds spindle-level visibility and automation to existing frames without new hardware or changes to the base machine. <a href="products/spinguard-pro.html">Learn more</a>.</div></div>
+        </div>
+
+        <div class="faq-item" data-cat="products">
+          <button class="faq-q" aria-expanded="false">
+            <span class="q-text">Can your systems retrofit existing machines?</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Yes. Retrofit is one of our core strengths. Most of our work adds automation and monitoring to the machines you already own — nothing on the base machine needs to change.</div></div>
+        </div>
+
+        <!-- Installation & Support -->
+        <div class="faq-item" data-cat="installation">
+          <button class="faq-q" aria-expanded="false">
+            <span class="q-text">Do you install and commission on site?</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Yes. Every project includes on-site installation, calibration, operator training and a documented handover. Our engineers stay involved through the first production cycle.</div></div>
+        </div>
+
+        <div class="faq-item" data-cat="installation">
+          <button class="faq-q" aria-expanded="false">
+            <span class="q-text"><span class="pop-badge">Popular</span>What after-sales support do you provide?</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Preventive maintenance schedules, spare parts, remote diagnostics, firmware upgrades and on-site response. Support agreements are set to how critical the line is to your production.</div></div>
+        </div>
+
+        <div class="faq-item" data-cat="installation">
+          <button class="faq-q" aria-expanded="false">
+            <span class="q-text">Can you repair our existing drives and PCBs?</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Yes. Component-level repair of VFDs, control boards and PCBs is one of our services. Where a board is obsolete, we can design and fabricate a drop-in replacement.</div></div>
+        </div>
+
+        <!-- Commercial -->
+        <div class="faq-item" data-cat="commercial">
+          <button class="faq-q" aria-expanded="false">
+            <span class="q-text">How long does a typical project take?</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Small retrofits and single-panel systems usually take 2 to 4 weeks. Full production-line automation takes 6 to 12 weeks from design sign-off, depending on scope. You get a documented timeline before work starts.</div></div>
+        </div>
+
+        <div class="faq-item" data-cat="commercial">
+          <button class="faq-q" aria-expanded="false">
+            <span class="q-text">How do I get a quote?</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Send us the machine model, quantity and what you&rsquo;re trying to solve using the <a href="index.html#quote">quote form</a>. An engineer replies, usually within one working day. You can also <a href="https://wa.me/923156185476" target="_blank" rel="noopener">message us on WhatsApp</a>.</div></div>
+        </div>
+
+        <div class="faq-item" data-cat="commercial">
+          <button class="faq-q" aria-expanded="false">
+            <span class="q-text">What warranty do you offer?</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Standard warranty is 12 months on Teknomen-built hardware and software. Extended warranty and support agreements are available per project.</div></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPACT CTA ============ -->
+  <section class="faq-cta">
+    <div class="container">
+      <div class="faq-cta-strip">
+        <div class="faq-cta-text">
+          <strong>Still have a question?</strong>
+          <span>An engineer will reply, usually within one working day.</span>
+        </div>
+        <div class="faq-cta-actions">
+          <a class="btn btn-dark" href="https://wa.me/923156185476" target="_blank" rel="noopener">Ask an engineer</a>
+          <a class="btn btn-ghost" href="index.html#quote">Request a quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" style="padding:20px 0 10px;">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="Footer logo.png" alt="Teknomen (Pvt) Ltd" width="200" loading="lazy">
+        <p>Industrial automation and engineering solutions since 1992.</p>
+        <a class="btn btn-sm" href="index.html#quote"
+           style="background:#111;color:#fff;border:1px solid #111;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:9px 15px;border-radius:8px;font-weight:500;">
+          Request a Quote
+        </a>
+      </div>
+      <div class="footer-col">
+        <h2>Company</h2>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#clients">Clients</a>
+        <a href="faq.html">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h2>Contact</h2>
+        <a href="https://wa.me/923156185476" target="_blank" rel="noopener">+92 315 6185476</a>
+        <a href="mailto:info@teknomenltd.com">info@teknomenltd.com</a>
+        <span>Pakistan</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Teknomen (Pvt) Ltd</span>
+      <span>Your Partner in Progress</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/923156185476" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg></a>
+<div class="m-cta" id="mCta">
+  <a class="btn" href="index.html#quote"
+     style="background:#111;color:#fff;border:1px solid #111;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;border-radius:8px;font-weight:500;">
+    Request quote
+    <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <a class="m-wa" href="https://wa.me/923156185476" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg></a>
+</div>
+
+<!-- scroll-to-top -->
+<button type="button" id="scrollTopBtn" aria-label="Scroll to top"
+  style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:48px;height:48px;padding:0;border:none;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.18);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:999;">
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="display:block;">
+    <path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#0a2a6b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<!-- scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+<script src="script.js"></script>
+<script src="motion.js"></script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 1. Scroll-to-top ---------- */
+  var topBtn = document.getElementById('scrollTopBtn');
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 300) {
+      topBtn.style.opacity = '1';
+      topBtn.style.pointerEvents = 'auto';
+    } else {
+      topBtn.style.opacity = '0';
+      topBtn.style.pointerEvents = 'none';
+    }
+  }, { passive: true });
+  topBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ---------- 2. Initial stagger in ---------- */
+  var items = document.querySelectorAll('.faq-item');
+  items.forEach(function (item, i) {
+    setTimeout(function () {
+      item.style.opacity = '1';
+      item.style.transform = 'translateY(0)';
+    }, 120 + i * 45);
+  });
+
+  /* ---------- 3. Filter logic ---------- */
+  var filters = document.querySelectorAll('.faq-filter');
+
+  function applyFilter(cat, animate) {
+    var visibleDelay = 0;
+
+    items.forEach(function (item) {
+      var match = cat === 'all' || item.dataset.cat === cat;
+
+      if (match) {
+        item.style.display = '';
+
+        if (animate) {
+          item.style.opacity = '0';
+          item.style.transform = 'translateY(10px)';
+          // Force reflow then animate
+          void item.offsetWidth;
+          setTimeout(function () {
+            item.style.opacity = '1';
+            item.style.transform = 'translateY(0)';
+          }, visibleDelay);
+          visibleDelay += 45;
+        }
+      } else if (animate) {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(10px)';
+        setTimeout((function (el) {
+          return function () { el.style.display = 'none'; };
+        })(item), 250);
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  filters.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      filters.forEach(function (f) {
+        f.classList.remove('is-active');
+        f.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+
+      applyFilter(btn.dataset.cat, true);
+    });
+  });
+
+  /* ---------- 4. Smooth accordion ---------- */
+  document.querySelectorAll('.faq-q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.parentElement;
+      var content = item.querySelector('.faq-a');
+      var isOpen = item.classList.contains('is-open');
+
+      if (isOpen) {
+        // close: lock current height then animate to 0
+        content.style.height = content.scrollHeight + 'px';
+        void content.offsetWidth;
+        content.style.height = '0';
+        item.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+      } else {
+        // open: 0 -> scrollHeight, then switch to auto
+        content.style.height = content.scrollHeight + 'px';
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+
+        content.addEventListener('transitionend', function handler(e) {
+          if (e.propertyName === 'height') {
+            content.style.height = 'auto';
+            content.removeEventListener('transitionend', handler);
+          }
+        });
+      }
+    });
+  });
+
+  /* ---------- 5. Safety net: never leave items hidden ---------- */
+  setTimeout(function () {
+    document.querySelectorAll('.faq-item').forEach(function (el) {
+      if (parseFloat(window.getComputedStyle(el).opacity) === 0) {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      }
+    });
+  }, 2500);
+})();
+</script>
+</body>
+</html>
