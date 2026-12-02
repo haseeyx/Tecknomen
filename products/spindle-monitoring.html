@@ -15,12 +15,12 @@
 <link rel="stylesheet" href="../style.css">
 <style>
 /* ============================================================
-   HARDWARE COMPONENTS — new section
+   HARDWARE — clean specimen cards
    ============================================================ */
 .hw-section {
   position: relative;
   padding: clamp(60px, 8vw, 100px) 0;
-  background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f6f9fe 100%);
   overflow: hidden;
 }
 .hw-section::before {
@@ -46,67 +46,120 @@
   flex-direction: column;
   background: #fff;
   border: 1px solid #e8edf5;
-  border-radius: 16px;
+  border-radius: 18px;
   overflow: hidden;
   position: relative;
   transition:
-    transform .45s cubic-bezier(.2,.8,.2,1),
-    box-shadow .45s ease,
+    transform .5s cubic-bezier(.2,.8,.2,1),
+    box-shadow .5s ease,
     border-color .35s ease;
+  isolation: isolate;
+}
+.hw-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #4a9dff, #19d38f);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .55s cubic-bezier(.2,.8,.2,1);
+  z-index: 3;
 }
 .hw-card:hover {
   transform: translateY(-6px);
   border-color: #cfe2f8;
-  box-shadow: 0 26px 52px -24px rgba(10,37,64,.28), 0 2px 8px rgba(10,37,64,.04);
+  box-shadow: 0 28px 56px -26px rgba(10,37,64,.30), 0 2px 8px rgba(10,37,64,.04);
 }
+.hw-card:hover::before { transform: scaleX(1); }
 
-.hw-card-wide {
-  grid-column: span 2;
-}
+.hw-card-wide { grid-column: span 2; }
 
-/* media */
+/* media stage */
 .hw-media {
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: #f2f5f9;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #ffffff 0%, #eef4fb 70%),
+    #eef4fb;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hw-media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(10,37,64,.05) 1px, transparent 1px);
+  background-size: 16px 16px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+          mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+  pointer-events: none;
+  opacity: .6;
 }
 .hw-media img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
   display: block;
-  transition: transform .9s cubic-bezier(.2,.8,.2,1);
+  border-radius: 12px;
+  filter: drop-shadow(0 14px 22px rgba(10,37,64,.10));
+  transition: transform .9s cubic-bezier(.2,.8,.2,1), filter .5s ease;
 }
 .hw-card:hover .hw-media img {
-  transform: scale(1.07);
+  transform: scale(1.06);
+  filter: drop-shadow(0 20px 30px rgba(10,37,64,.16));
 }
 .hw-media::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 60%, rgba(10,37,64,.08) 100%);
+  background: linear-gradient(180deg, transparent 65%, rgba(10,37,64,.05) 100%);
   pointer-events: none;
 }
 
-/* gallery */
-.hw-gallery {
-  position: relative;
-}
+/* ============================================================
+   MAGNETIC GALLERY — auto-advancing, full-preview on mobile
+   ============================================================ */
+.hw-gallery { position: relative; }
+
 .hw-main {
   position: relative;
   aspect-ratio: 16 / 10;
-  background: #f2f5f9;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #ffffff 0%, #eef4fb 70%),
+    #eef4fb;
   overflow: hidden;
+  padding: 24px;
+}
+.hw-main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(10,37,64,.05) 1px, transparent 1px);
+  background-size: 16px 16px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+          mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+  opacity: .6;
+  pointer-events: none;
 }
 .hw-main-img {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  inset: 24px;
+  width: calc(100% - 48px);
+  height: calc(100% - 48px);
+  object-fit: contain;
+  object-position: center;
   opacity: 0;
-  transition: opacity .55s ease, transform .9s cubic-bezier(.2,.8,.2,1);
+  border-radius: 12px;
+  filter: drop-shadow(0 16px 26px rgba(10,37,64,.12));
+  transition: opacity .6s ease, transform .9s cubic-bezier(.2,.8,.2,1);
   pointer-events: none;
 }
 .hw-main-img.is-active {
@@ -114,44 +167,77 @@
   pointer-events: auto;
 }
 .hw-card:hover .hw-main-img.is-active {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
 .hw-thumbs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
-  padding: 10px 12px 12px;
+  padding: 10px 14px 14px;
   background: #fff;
+  border-top: 1px solid #eef2f8;
 }
 .hw-thumb {
   aspect-ratio: 1;
-  padding: 0;
+  padding: 6px;
   border: 2px solid transparent;
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
-  background: #f2f5f9;
+  background: #f4f7fb;
   cursor: pointer;
-  transition: border-color .25s ease, transform .25s ease;
+  transition: border-color .25s ease, transform .25s ease, background .25s ease;
   -webkit-tap-highlight-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
 }
 .hw-thumb img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
   display: block;
 }
 .hw-thumb:hover {
-  transform: scale(1.05);
+  transform: translateY(-2px);
   border-color: #b8d4f5;
+  background: #eaf2fc;
 }
 .hw-thumb.is-active {
   border-color: #4a9dff;
+  background: #eaf2fc;
   box-shadow: 0 0 0 3px rgba(74,157,255,.18);
 }
 .hw-thumb:focus-visible {
   outline: 2px solid #4a9dff;
   outline-offset: 2px;
+}
+
+/* progress bar on active thumb */
+.hw-thumb::after {
+  content: '';
+  position: absolute;
+  left: 4px; right: 4px; bottom: 4px;
+  height: 2px;
+  background: #4a9dff;
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.hw-thumb.is-active::after {
+  opacity: 1;
+  animation: thumbProgress 2s linear forwards;
+}
+@keyframes thumbProgress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.hw-gallery.is-paused .hw-thumb.is-active::after {
+  animation-play-state: paused;
 }
 
 /* body */
@@ -190,7 +276,9 @@
   flex: 1;
 }
 
-/* responsive */
+/* ============================================================
+   RESPONSIVE — hardware
+   ============================================================ */
 @media (max-width: 1024px) {
   .hw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hw-card-wide { grid-column: span 2; }
@@ -199,7 +287,172 @@
   .hw-grid { grid-template-columns: 1fr; }
   .hw-card-wide { grid-column: span 1; }
   .hw-body { padding: 14px 16px 16px; }
-  .hw-thumbs { padding: 8px 10px 10px; gap: 6px; }
+
+  /* MOBILE FULL-PREVIEW GALLERY */
+  .hw-main {
+    aspect-ratio: 1 / 1;
+    padding: 16px;
+    width: 100%;
+  }
+  .hw-main-img {
+    inset: 16px;
+    width: calc(100% - 32px);
+    height: calc(100% - 32px);
+    object-fit: contain;
+  }
+  .hw-thumbs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 8px;
+    padding: 10px 12px 12px;
+    scrollbar-width: none;
+  }
+  .hw-thumbs::-webkit-scrollbar { display: none; }
+  .hw-thumb {
+    flex: 0 0 72px;
+    width: 72px;
+    height: 72px;
+    aspect-ratio: auto;
+    scroll-snap-align: center;
+  }
+}
+@media (max-width: 380px) {
+  .hw-thumb { flex: 0 0 60px; width: 60px; height: 60px; }
+  .hw-main { padding: 12px; }
+  .hw-main-img { inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); }
+}
+
+/* ============================================================
+   INTEGRATED WITH UNIONSPIN — compact bar
+   ============================================================ */
+.integration-strip-section {
+  padding: clamp(20px, 3vw, 32px) 0;
+  background: #ffffff;
+  position: relative;
+}
+.integration-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 24px);
+  padding: clamp(16px, 2vw, 22px) clamp(18px, 2.4vw, 28px);
+  border-radius: 16px;
+  background:
+    linear-gradient(120deg, rgba(74,157,255,.06), rgba(25,211,143,.05)),
+    #fbfdff;
+  border: 1px solid #e3ecf7;
+  overflow: hidden;
+  box-shadow: 0 12px 26px -18px rgba(10,37,64,.18);
+  flex-wrap: wrap;
+}
+.integration-bar::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #4a9dff, #19d38f);
+}
+.integration-bar-logo {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #e3ecf7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  box-shadow: 0 6px 14px -8px rgba(10,37,64,.18);
+}
+.integration-bar-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+.integration-bar-text {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.integration-bar-text .bar-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #0a7a52;
+  background: rgba(25,211,143,.12);
+  border: 1px solid rgba(25,211,143,.30);
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+.integration-bar-text .bar-badge .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #19d38f;
+  animation: liveDot 2s ease-out infinite;
+}
+@keyframes liveDot {
+  0% { box-shadow: 0 0 0 0 rgba(25,211,143,.55); }
+  70% { box-shadow: 0 0 0 8px rgba(25,211,143,0); }
+  100% { box-shadow: 0 0 0 0 rgba(25,211,143,0); }
+}
+.integration-bar-text h3 {
+  margin: 0 0 3px;
+  font-size: clamp(.95rem, 1.3vw, 1.08rem);
+  color: #0a1f3c;
+  letter-spacing: -.005em;
+  line-height: 1.3;
+}
+.integration-bar-text h3 em {
+  font-style: italic;
+  color: #0b63d6;
+  font-family: 'Source Serif 4', Georgia, serif;
+}
+.integration-bar-text p {
+  margin: 0;
+  font-size: 13px;
+  color: #5a7191;
+  line-height: 1.55;
+}
+.integration-bar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: none;
+}
+.integration-bar-chips span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: #0a1f3c;
+  background: #fff;
+  border: 1px solid #dbe6f3;
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .integration-bar-chips { width: 100%; }
+}
+@media (max-width: 480px) {
+  .integration-bar { padding: 14px 16px; gap: 12px; }
+  .integration-bar-logo { width: 52px; height: 52px; padding: 6px; }
+  .integration-bar-text h3 { font-size: .95rem; }
+  .integration-bar-text p { font-size: 12px; }
+  .integration-bar-chips span { font-size: 10px; padding: 4px 8px; }
 }
 
 /* ============================================================
@@ -221,6 +474,11 @@
     radial-gradient(800px 460px at 15% 15%, rgba(74,157,255,.22), transparent 65%),
     radial-gradient(800px 460px at 85% 85%, rgba(25,211,143,.16), transparent 65%);
   z-index: -1;
+  animation: glowShift 12s ease-in-out infinite alternate;
+}
+@keyframes glowShift {
+  0% { background-position: 0% 0%, 100% 100%; }
+  100% { background-position: 15% 10%, 85% 90%; }
 }
 .showcase-section::after {
   content: '';
@@ -364,9 +622,13 @@
   .hw-media img, .hw-card:hover .hw-media img,
   .hw-main-img, .hw-card:hover .hw-main-img,
   .showcase-visual img, .showcase-visual:hover img,
-  .feat, .feat:hover, .feat .feat-no, .feat:hover .feat-no {
+  .feat, .feat:hover, .feat .feat-no, .feat:hover .feat-no,
+  .integration-bar-text .bar-badge .dot,
+  .hw-thumb.is-active::after,
+  .showcase-section::before {
     transform: none !important;
     transition: none !important;
+    animation: none !important;
   }
   .showcase-list li { opacity: 1; transform: none; animation: none; }
 }
@@ -459,7 +721,7 @@
     </div>
   </section>
 
-  <!-- ============ HARDWARE COMPONENTS (NEW) ============ -->
+  <!-- ============ HARDWARE COMPONENTS ============ -->
   <section class="section hw-section" id="hardware">
     <div class="container">
       <div class="sec-head reveal">
@@ -470,9 +732,9 @@
 
       <div class="hw-grid">
 
-        <!-- Magnetic sensor — interactive 4-image gallery -->
+        <!-- Magnetic sensor — auto-advancing 4-image gallery -->
         <article class="hw-card hw-card-wide reveal">
-          <div class="hw-gallery">
+          <div class="hw-gallery" data-autoplay="2000">
             <div class="hw-main">
               <img class="hw-main-img is-active" data-idx="0" src="../img/products/magnatic sensor 1.jpg" alt="Magnetic sensor" loading="lazy">
               <img class="hw-main-img" data-idx="1" src="../img/products/magnatic sensor 2.jpg" alt="Magnetic sensor detail" loading="lazy" aria-hidden="true">
@@ -545,7 +807,29 @@
     </div>
   </section>
 
-  <!-- ============ COMPLETE SYSTEM SHOWCASE (NEW) ============ -->
+  <!-- ============ INTEGRATED WITH UNIONSPIN — compact bar ============ -->
+  <section class="integration-strip-section" id="integration">
+    <div class="container">
+      <div class="integration-bar reveal">
+        <div class="integration-bar-logo">
+          <img src="../union.png" alt="Unionspin logo" width="60" height="60" loading="lazy">
+        </div>
+        <div class="integration-bar-text">
+          <span class="bar-badge"><span class="dot" aria-hidden="true"></span> Official Integration</span>
+          <h3>Fully integrated with <em>Unionspin</em> machinery</h3>
+          <p>Plug-and-play, pre-calibrated and supported end-to-end — no retrofit, no compatibility guesswork.</p>
+        </div>
+        <div class="integration-bar-chips">
+          <span>Native protocol</span>
+          <span>Pre-calibrated</span>
+          <span>Shared dashboard</span>
+          <span>Single support</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPLETE SYSTEM SHOWCASE ============ -->
   <section class="showcase-section">
     <div class="container">
       <div class="showcase-grid">
@@ -586,6 +870,7 @@
               <tr><th scope="row">Detection</th><td>Yarn breakage · Lazy spindle · Twist &amp; More</td></tr>
               <tr><th scope="row">Data output</th><td>Real-time production visibility</td></tr>
               <tr><th scope="row">Connectivity</th><td>Centralized multi-machine dashboard</td></tr>
+              <tr><th scope="row">Integration</th><td>Unionspin certified</td></tr>
             </tbody>
           </table>
         </div>
@@ -831,48 +1116,131 @@
 <script src="../script.js"></script>
 <script src="../motion.js"></script>
 
-<!-- ============ MAGNETIC SENSOR GALLERY ============ -->
+<!-- ============ GALLERY: auto-advance + controls + swipe ============ -->
 <script>
 (function () {
   'use strict';
 
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   document.querySelectorAll('.hw-gallery').forEach(function (gallery) {
     var mainImgs = gallery.querySelectorAll('.hw-main-img');
     var thumbs = gallery.querySelectorAll('.hw-thumb');
+    var thumbsWrap = gallery.querySelector('.hw-thumbs');
+    var main = gallery.querySelector('.hw-main');
+    var delay = parseInt(gallery.dataset.autoplay, 10) || 2000;
+    var current = 0;
+    var timer = null;
 
-    function select(idx) {
+    function render(idx) {
+      current = idx;
       thumbs.forEach(function (t) {
         var active = parseInt(t.dataset.idx, 10) === idx;
         t.classList.toggle('is-active', active);
         t.setAttribute('aria-selected', active ? 'true' : 'false');
+        // reset progress bar animation
+        if (active) {
+          t.style.animation = 'none';
+          // force reflow
+          void t.offsetWidth;
+          t.style.animation = '';
+        }
       });
       mainImgs.forEach(function (img) {
         var active = parseInt(img.dataset.idx, 10) === idx;
         img.classList.toggle('is-active', active);
         img.setAttribute('aria-hidden', active ? 'false' : 'true');
       });
+      if (thumbsWrap && window.matchMedia('(max-width: 640px)').matches) {
+        var t = thumbs[idx];
+        if (t) t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
     }
 
+    function next() { render((current + 1) % mainImgs.length); }
+
+    function play() {
+      stop();
+      if (reduceMotion) return;
+      timer = setInterval(next, delay);
+      gallery.classList.remove('is-paused');
+    }
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+      gallery.classList.add('is-paused');
+    }
+    function restart() { play(); }
+
+    // init
+    render(0);
+    play();
+
+    // Pause on hover (desktop) / touch (mobile)
+    gallery.addEventListener('mouseenter', stop);
+    gallery.addEventListener('mouseleave', play);
+    gallery.addEventListener('focusin', stop);
+    gallery.addEventListener('focusout', function (e) {
+      if (!gallery.contains(e.relatedTarget)) play();
+    });
+    gallery.addEventListener('touchstart', stop, { passive: true });
+    gallery.addEventListener('touchend', function () {
+      // small delay so tap doesn't restart before click
+      setTimeout(play, 400);
+    }, { passive: true });
+
+    // Thumb clicks
     thumbs.forEach(function (thumb) {
       var idx = parseInt(thumb.dataset.idx, 10);
-
-      thumb.addEventListener('click', function () { select(idx); });
-
-      // Hover preview (desktop only)
-      thumb.addEventListener('mouseenter', function () {
-        if (window.matchMedia('(hover: hover)').matches) select(idx);
+      thumb.addEventListener('click', function () {
+        render(idx);
+        restart();
       });
-
-      // Keyboard arrows
+      thumb.addEventListener('mouseenter', function () {
+        if (window.matchMedia('(hover: hover)').matches) {
+          render(idx);
+        }
+      });
       thumb.addEventListener('keydown', function (e) {
         if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
         e.preventDefault();
         var dir = e.key === 'ArrowRight' ? 1 : -1;
-        var next = (idx + dir + thumbs.length) % thumbs.length;
-        thumbs[next].focus();
-        select(parseInt(thumbs[next].dataset.idx, 10));
+        var nxt = (idx + dir + thumbs.length) % thumbs.length;
+        thumbs[nxt].focus();
+        render(parseInt(thumbs[nxt].dataset.idx, 10));
+        restart();
       });
     });
+
+    // Swipe support on main stage
+    if (main) {
+      var startX = 0, startY = 0, tracking = false;
+      main.addEventListener('touchstart', function (e) {
+        tracking = true;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      main.addEventListener('touchend', function (e) {
+        if (!tracking) return;
+        tracking = false;
+        var dx = (e.changedTouches[0].clientX - startX);
+        var dy = (e.changedTouches[0].clientY - startY);
+        if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+        var nxt = dx < 0 ? (current + 1) % mainImgs.length : (current - 1 + mainImgs.length) % mainImgs.length;
+        render(nxt);
+        restart();
+      }, { passive: true });
+    }
+
+    // Pause when not in viewport (saves CPU)
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) play();
+          else stop();
+        });
+      }, { threshold: 0.2 });
+      io.observe(gallery);
+    }
   });
 
   /* Safety net: ensure .reveal content becomes visible if motion.js stalls */
