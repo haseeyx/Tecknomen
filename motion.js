@@ -1,15 +1,15 @@
 /* ============================================================
-   TEKNOMEN — motion layer
-   - navbar, hero scroll, spotlight, headings, marquee, filter,
-     magnetic buttons (unchanged)
-   - telemetry dashboard: 4-band efficiency system
-       green  : 95-100%
-       blue   : 70-80%
-       yellow : 40-65%
-       red    : 0-20%
-     A new band is chosen randomly every ~3s. RPM and tension
-     scale with efficiency. The state is broadcast to the 3D
-     hero via the 'tek:eff-state' event.
+   TEKNOMEN — motion layer (loads after script.js)
+   - navbar hides on scroll down, returns on scroll up, with a progress line
+   - hero 3D scroll: camera dolly + machine turn (read by hero3d.js),
+     text lifts away, glass cards fly apart
+   - pinned 3D coverflow of the flagship products
+   - headings rise word by word; About statement fills in as you scroll
+   - logo marquee reacts to scroll speed
+   - product filter with GSAP Flip
+   - magnetic buttons (mouse only)
+   Every effect checks for reduced motion and missing libraries, and nothing
+   is hidden in a way that could leave content invisible.
 ============================================================ */
 (function () {
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,12 +17,12 @@
   const HAS_GSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
   const lenis = window.tekLenis || null;
 
+  // each feature runs on its own, so one failing can never stop the others
   const run = (fn) => { try { fn(); } catch (err) { console.error('[motion] ' + fn.name + ' failed:', err); } };
 
   run(navAutoHide);
   run(productFilter);
   run(spotlightBasics);
-  run(heroDashboard);
   if (!HAS_GSAP || REDUCED) return;
 
   gsap.registerPlugin(ScrollTrigger);
@@ -32,7 +32,7 @@
   if (FINE) run(magnetic);
   window.addEventListener('load', () => ScrollTrigger.refresh());
 
-  /* navbar */
+  /* ---------- navbar: hide on the way down, show on the way up ---------- */
   function navAutoHide() {
     const bar = document.getElementById('navBar');
     const prog = document.getElementById('navProgress');
@@ -50,19 +50,20 @@
       last = y;
     }
     window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
-    bar.addEventListener('focusin', () => bar.classList.remove('is-hidden'));
+    bar.addEventListener('focusin', () => bar.classList.remove('is-hidden')); // keyboard users always see it
     update();
   }
 
-  /* hero scroll */
+  /* ---------- hero: scroll drives the 3D camera and pulls the layers apart ---------- */
   function heroScroll() {
     const hero = document.querySelector('.hero');
     if (!hero) return;
     const st = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
     window.__tekHero = 0;
     ScrollTrigger.create({ ...st, onUpdate: (s) => { window.__tekHero = s.progress; } });
-    gsap.to('.hero-text > :not(.hero-dash)', { yPercent: -22, ease: 'none', scrollTrigger: st });
-    gsap.to('.hero-text > :not(.hero-dash)', { opacity: 0.15, ease: 'none', scrollTrigger: { ...st, start: 'top+=10% top' } });
+    gsap.to('.hero-text', { yPercent: -22, ease: 'none', scrollTrigger: st });
+    gsap.to('.hero-text', { opacity: 0.15, ease: 'none', scrollTrigger: { ...st, start: 'top+=10% top' } });
+    // each glass card drifts its own way (x/yPercent only, so it combines with the intro and mouse-follow)
     const paths = [[-70, -60, -6], [60, -30, 5], [-40, 60, -4]];
     gsap.utils.toArray('.hero .hud').forEach((h, i) => {
       const [x, y, r] = paths[i % paths.length];
@@ -70,7 +71,7 @@
     });
   }
 
-  /* product hero */
+  /* ---------- product pages: the product card tilts away in 3D as you scroll ---------- */
   function productHeroScroll() {
     const hero = document.querySelector('.p-hero');
     if (!hero) return;
@@ -83,14 +84,14 @@
     });
   }
 
-  /* headings */
+  /* ---------- headings: words rise in from a mask ---------- */
   function headings() {
     document.querySelectorAll('.sec-head').forEach((head) => {
       const h = head.querySelector('h2');
       if (!h) return;
       const words = splitWords(h);
       const extras = [...head.children].filter((c) => c !== h);
-      if (head.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+      if (head.getBoundingClientRect().top < window.innerHeight * 0.9) return; // already on screen: leave it still
       gsap.set(words, { yPercent: 115, rotate: 4 });
       gsap.set(extras, { opacity: 0, y: 22 });
       let done = false;
@@ -105,7 +106,7 @@
     });
   }
 
-  /* about statement */
+  /* ---------- About: words fill in as you read down ---------- */
   function aboutStatement() {
     const el = document.querySelector('.about-statement');
     if (!el) return;
@@ -116,7 +117,7 @@
     });
   }
 
-  /* spotlight */
+  /* ---------- flagship spotlight: coverflow transforms for any layout ---------- */
   function spotlightBasics() {
     const track = document.getElementById('spotTrack');
     if (!track) return;
@@ -124,6 +125,7 @@
     const cards = [...track.querySelectorAll('.spot-card')];
     const now = document.getElementById('spotNow');
     const bar = document.getElementById('spotBar');
+    // place each card in 3D by its distance from the centre of the view
     function layout() {
       const v = viewport.getBoundingClientRect();
       const mid = v.left + v.width / 2;
@@ -142,6 +144,7 @@
       if (now) now.textContent = String(best + 1).padStart(2, '0');
     }
     track.__layout = layout;
+    // swipe / scroll-snap version (phones, reduced motion, or no GSAP)
     viewport.addEventListener('scroll', () => requestAnimationFrame(() => {
       layout();
       const m = viewport.scrollWidth - viewport.clientWidth;
@@ -151,7 +154,7 @@
     layout();
   }
 
-  /* spotlight pinned */
+  /* ---------- flagship spotlight: pinned horizontal scroll (desktop) ---------- */
   function spotlightPinned() {
     const section = document.getElementById('spotlight');
     const track = document.getElementById('spotTrack');
@@ -167,6 +170,7 @@
         };
         gsap.to(track, {
           x: () => -shift(), ease: 'none',
+          // `this` is the tween: it can update while it's still being created, before the variable exists
           onUpdate() { track.__layout(); if (bar) bar.style.transform = `scaleX(${this.progress()})`; },
           scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + shift() * 1.1, pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1 },
         });
@@ -176,7 +180,7 @@
     });
   }
 
-  /* marquee */
+  /* ---------- logos: speed and lean follow the scroll velocity ---------- */
   function velocityMarquee() {
     const track = document.querySelector('.marquee-track');
     if (!track) return;
@@ -197,7 +201,7 @@
     });
   }
 
-  /* product filter */
+  /* ---------- product filter with Flip ---------- */
   function productFilter() {
     const grid = document.querySelector('#products .bento');
     const buttons = document.querySelectorAll('.filter-btn');
@@ -227,7 +231,7 @@
     }));
   }
 
-  /* magnetic */
+  /* ---------- magnetic buttons ---------- */
   function magnetic() {
     document.querySelectorAll('.hero .btn, .p-hero .btn, .nav-cta .btn, .cta-content .btn, .spot-progress, .filter-btn').forEach((b) => {
       const xTo = gsap.quickTo(b, 'x', { duration: 0.5, ease: 'power3' });
@@ -241,286 +245,8 @@
     });
   }
 
-  /* ============================================================
-     HERO TELEMETRY DASHBOARD — 4-band efficiency system
-     ============================================================ */
-  function heroDashboard() {
-    const panel    = document.getElementById('heroDash');
-    const canvas   = document.getElementById('hdCanvas');
-    if (!panel || !canvas) return;
-
-    const ctx        = canvas.getContext('2d');
-    const rpmEl      = document.getElementById('hdRpm');
-    const effEl      = document.getElementById('hdEff');
-    const tenEl      = document.getElementById('hdTen');
-    const statusEl   = document.getElementById('hdStatus');
-    const statusText = document.getElementById('hdStatusText');
-    const spindleEl  = document.getElementById('hdSpindle');
-    const matrixEl   = document.getElementById('hdMatrix');
-    const toastEl    = document.getElementById('hdToast');
-    const rpmWrap    = document.getElementById('hdRpmWrap');
-    const effWrap    = document.getElementById('hdEffWrap');
-    const tenWrap    = document.getElementById('hdTenWrap');
-    const icons      = [...panel.querySelectorAll('.hd-ico')];
-
-    /* ---------- bands ---------- */
-    const BANDS = [
-      { key: 'green',  min: 95, max: 100, hex: '#19d38f', rgb: '25, 211, 143', label: 'Running',       toast: 'All spindles normal',              cls: 'is-eff-green'  },
-      { key: 'blue',   min: 70, max: 80,  hex: '#4a9dff', rgb: '74, 157, 255', label: 'Load reduced',  toast: '⚠ Load reduced — 70–80%',          cls: 'is-eff-blue'   },
-      { key: 'yellow', min: 40, max: 65,  hex: '#f5c542', rgb: '245, 197, 66', label: 'Degraded',      toast: '⚠ Efficiency degraded — 40–65%',   cls: 'is-eff-yellow' },
-      { key: 'red',    min: 0,  max: 20,  hex: '#ff3b1f', rgb: '255, 59, 31',  label: 'Critical',      toast: '⚠ Critical — spindles stopped',    cls: 'is-eff-red'    },
-    ];
-
-    /* ---------- spindle matrix ---------- */
-    const DOT_COUNT = 24;
-    const dots = [];
-    if (matrixEl) {
-      for (let i = 0; i < DOT_COUNT; i++) {
-        const d = document.createElement('i');
-        d.style.animationDelay = (i * 22) + 'ms';
-        matrixEl.appendChild(d);
-        dots.push(d);
-      }
-      requestAnimationFrame(() => matrixEl.classList.add('is-ready'));
-    }
-    let focusDot = Math.floor(Math.random() * DOT_COUNT);
-    function moveFocusDot() {
-      if (!dots.length) return;
-      dots.forEach((d) => d.classList.remove('is-focus'));
-      focusDot = Math.floor(Math.random() * dots.length);
-      dots[focusDot].classList.add('is-focus');
-    }
-    moveFocusDot();
-
-    /* ---------- bump + wiggle ---------- */
-    function bump(el) {
-      if (!el) return;
-      el.classList.remove('is-bump');
-      void el.offsetWidth;
-      el.classList.add('is-bump');
-      setTimeout(() => el.classList.remove('is-bump'), 850);
-    }
-    function bumpAll() { bump(rpmWrap); bump(effWrap); bump(tenWrap); }
-    function wiggleIcons() {
-      icons.forEach((ic) => {
-        ic.classList.remove('is-wiggle');
-        void ic.offsetWidth;
-        ic.classList.add('is-wiggle');
-        setTimeout(() => ic.classList.remove('is-wiggle'), 900);
-      });
-    }
-
-    /* ---------- state ---------- */
-    const POINTS = 64;
-
-    const s = {
-      effTarget: 98.6,     // where efficiency is heading
-      eff: 98.6,           // displayed value (lerped)
-      rpm: 18240,
-      ten: 4.12,
-      band: BANDS[0],
-      nextSwitch: 3.2,     // seconds until next band change
-      holdT: 0,
-      spindle: 142,
-      status: 'Running',
-    };
-
-    const data = new Array(POINTS).fill(98.6);
-
-    function pickBand(avoidKey) {
-      // pick a random band different from the current one
-      let b;
-      do { b = BANDS[Math.floor(Math.random() * BANDS.length)]; }
-      while (b.key === avoidKey && Math.random() < 0.85);
-      return b;
-    }
-
-    function applyBand(band) {
-      s.band = band;
-      // pick a target efficiency inside the band
-      s.effTarget = band.min + Math.random() * (band.max - band.min);
-      // update the panel class
-      BANDS.forEach((b) => panel.classList.toggle(b.cls, b.key === band.key));
-      if (statusText) statusText.textContent = band.label;
-      if (toastEl) toastEl.textContent = band.toast;
-      // wiggle icons + bump values
-      wiggleIcons();
-      bumpAll();
-      // pick a new focus spindle number
-      s.spindle = 100 + Math.floor(Math.random() * 900);
-      if (spindleEl) spindleEl.textContent = 'Spindle ' + s.spindle;
-      // pulse a new matrix dot
-      moveFocusDot();
-      // tell the 3D hero
-      document.dispatchEvent(new CustomEvent('tek:eff-state', { detail: { state: band.key } }));
-    }
-
-    /* ---------- canvas ---------- */
-    function fit() {
-      const rect = canvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width  = Math.round(rect.width  * dpr);
-      canvas.height = Math.round(rect.height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function draw() {
-      const w = canvas.clientWidth, h = canvas.clientHeight;
-      if (!w || !h) return;
-      ctx.clearRect(0, 0, w, h);
-
-      // grid
-      ctx.strokeStyle = 'rgba(255,255,255,.07)';
-      ctx.lineWidth = 1;
-      for (let i = 1; i <= 3; i++) {
-        const y = Math.round((h * i) / 4) + 0.5;
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-      }
-
-      const stepX = w / (POINTS - 1);
-      const toY = (v) => h - (Math.max(0, Math.min(100, v)) / 100) * (h - 8) - 4;
-
-      // dashed nominal line at 98.6
-      const nominalY = toY(98.6);
-      ctx.save();
-      ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = 'rgba(130,180,255,.22)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(0, nominalY);
-      ctx.lineTo(w, nominalY);
-      ctx.stroke();
-      ctx.restore();
-
-      const line = s.band.hex;
-
-      // area fill
-      const grd = ctx.createLinearGradient(0, 0, 0, h);
-      grd.addColorStop(0, `rgba(${s.band.rgb}, .40)`);
-      grd.addColorStop(1, `rgba(${s.band.rgb}, 0)`);
-      ctx.beginPath();
-      ctx.moveTo(0, h);
-      for (let i = 0; i < POINTS; i++) ctx.lineTo(i * stepX, toY(data[i]));
-      ctx.lineTo(w, h);
-      ctx.closePath();
-      ctx.fillStyle = grd;
-      ctx.fill();
-
-      // line
-      ctx.beginPath();
-      for (let i = 0; i < POINTS; i++) {
-        const x = i * stepX, y = toY(data[i]);
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = line;
-      ctx.lineWidth = 2;
-      ctx.lineJoin = 'round';
-      ctx.lineCap = 'round';
-      ctx.shadowColor = line;
-      ctx.shadowBlur = 8;
-      ctx.stroke();
-      ctx.shadowBlur = 0;
-
-      // head glow — "the light at the end"
-      const lx = (POINTS - 1) * stepX, ly = toY(data[POINTS - 1]);
-      const hl = ctx.createRadialGradient(lx - 2, ly, 0, lx - 2, ly, 20);
-      hl.addColorStop(0, `rgba(${s.band.rgb}, .85)`);
-      hl.addColorStop(0.6, `rgba(${s.band.rgb}, .25)`);
-      hl.addColorStop(1, `rgba(${s.band.rgb}, 0)`);
-      ctx.fillStyle = hl;
-      ctx.beginPath();
-      ctx.arc(lx - 2, ly, 20, 0, Math.PI * 2);
-      ctx.fill();
-
-      // solid dot
-      ctx.beginPath();
-      ctx.arc(lx - 2, ly, 3.6, 0, Math.PI * 2);
-      ctx.fillStyle = line;
-      ctx.shadowColor = line;
-      ctx.shadowBlur = 16;
-      ctx.fill();
-      ctx.shadowBlur = 0;
-    }
-
-    /* ---------- main loop ---------- */
-    let last = performance.now();
-    let acc = 0;
-    const STEP = 0.36;
-
-    // initial band
-    applyBand(BANDS[0]);
-
-    function frame(now) {
-      const dt = Math.min(0.1, (now - last) / 1000);
-      last = now;
-      acc += dt;
-      s.holdT += dt;
-
-      // every ~3s, jump to a new random band
-      if (s.holdT >= s.nextSwitch) {
-        s.holdT = 0;
-        s.nextSwitch = 2.8 + Math.random() * 1.4; // 2.8–4.2s
-        applyBand(pickBand(s.band.key));
-      }
-
-      // lerp efficiency toward target
-      s.eff += (s.effTarget - s.eff) * Math.min(1, dt * 3.5);
-
-      // derive RPM and tension from efficiency
-      const e = s.eff;
-      // 100% → 18800 rpm ; 0% → 500 rpm
-      const rpmTarget = 500 + (e / 100) * 18300;
-      // 100% → 4.0 cN ; 0% → 9.0 cN
-      const tenTarget = 4.0 + (1 - e / 100) * 5.0;
-
-      s.rpm += (rpmTarget - s.rpm) * Math.min(1, dt * 3.5);
-      s.ten += (tenTarget - s.ten) * Math.min(1, dt * 3.5);
-
-      // tiny jitter for realism
-      s.rpm += (Math.random() - 0.5) * 30;
-      s.ten += (Math.random() - 0.5) * 0.03;
-
-      // occasional small bump
-      if (Math.random() < 0.0012) {
-        const pick = [rpmWrap, effWrap, tenWrap][Math.floor(Math.random() * 3)];
-        bump(pick);
-      }
-
-      // paint values
-      if (rpmEl) rpmEl.textContent = Math.round(s.rpm).toLocaleString('en-US');
-      if (effEl) effEl.textContent = s.eff.toFixed(1);
-      if (tenEl) tenEl.textContent = s.ten.toFixed(2);
-
-      // status label
-      const statusIcon = statusEl && statusEl.querySelector('svg path');
-      if (statusIcon) {
-        // change icon: check for green, warning triangle for others
-        if (s.band.key === 'green') statusIcon.setAttribute('d', 'M20 6 9 17l-5-5');
-        else if (s.band.key === 'yellow') statusIcon.setAttribute('d', 'M12 9v4M12 17h.01M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6A2 2 0 0 0 22 18L13.7 3.9a2 2 0 0 0-3.4 0z');
-        else if (s.band.key === 'blue') statusIcon.setAttribute('d', 'M12 8v4M12 16h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z');
-        else statusIcon.setAttribute('d', 'M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6A2 2 0 0 0 22 18L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01');
-      }
-
-      // push sample into sparkline
-      while (acc >= STEP) {
-        acc -= STEP;
-        const jitter = (Math.random() - 0.5) * 1.3;
-        data.push(Math.max(0, Math.min(100, s.eff + jitter)));
-        if (data.length > POINTS) data.shift();
-      }
-
-      draw();
-      requestAnimationFrame(frame);
-    }
-
-    fit();
-    draw();
-    requestAnimationFrame(frame);
-    new ResizeObserver(() => { fit(); draw(); }).observe(canvas);
-  }
-
-  /* helpers */
+  /* ---------- helpers ---------- */
+  // wrap each word in a mask span; keeps nested elements like <em> and the spaces between words
   function splitWords(el) {
     const words = [];
     (function walk(node) {
@@ -548,6 +274,7 @@
     return words;
   }
 
+  // if an element sits on screen for 1.5 s without its reveal firing, run the reveal anyway
   function failsafe(el, reveal) {
     let seen = 0;
     const id = setInterval(() => {
