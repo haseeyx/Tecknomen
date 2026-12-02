@@ -574,6 +574,390 @@ footer.footer,
   .hd-graph { height: 52px; }
   .hd-matrix { grid-template-columns: repeat(18, 1fr); }
 }
+
+/* ============================================================
+   PARTNERSHIP SECTION — animated logo bridge
+   ============================================================ */
+
+.partner-section {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(56px, 7vw, 104px) 0;
+  background:
+    radial-gradient(820px 380px at 14% 8%, rgba(74,157,255,.16), transparent 62%),
+    radial-gradient(820px 380px at 86% 92%, rgba(25,211,143,.14), transparent 62%),
+    linear-gradient(180deg, #f8fbff 0%, #eef4fb 100%);
+  border-top: 1px solid #e3ecf7;
+  border-bottom: 1px solid #e3ecf7;
+  overflow: hidden;
+}
+
+/* faint engineering grid, fades out at the edges */
+.partner-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(10,37,64,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10,37,64,.045) 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+          mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* drifting glow blobs */
+.ps-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(64px);
+  pointer-events: none;
+  z-index: -1;
+  animation: psDrift 14s ease-in-out infinite alternate;
+}
+.ps-blob-a { width: 380px; height: 380px; left: -120px; top: -140px; background: rgba(74,157,255,.30); }
+.ps-blob-b { width: 420px; height: 420px; right: -140px; bottom: -180px; background: rgba(25,211,143,.24); animation-delay: -7s; }
+@keyframes psDrift {
+  from { transform: translate3d(0,0,0) scale(1); }
+  to   { transform: translate3d(40px, 26px, 0) scale(1.12); }
+}
+
+/* ---------- heading ---------- */
+.partner-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto clamp(28px, 4vw, 46px);
+}
+.ps-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(74,157,255,.10);
+  border: 1px solid rgba(74,157,255,.30);
+  color: #0a4a94;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.ps-chip .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #19d38f;
+  animation: psDot 2s ease-out infinite;
+}
+@keyframes psDot {
+  0%   { box-shadow: 0 0 0 0 rgba(25,211,143,.55); }
+  70%  { box-shadow: 0 0 0 9px rgba(25,211,143,0); }
+  100% { box-shadow: 0 0 0 0 rgba(25,211,143,0); }
+}
+.partner-head h2 {
+  margin: 16px 0 10px;
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: -.01em;
+  color: #0a1f3c;
+}
+.partner-head h2 .ps-x {
+  background: linear-gradient(120deg, #4a9dff, #19d38f);
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-weight: 600;
+  padding: 0 .1em;
+}
+.ps-sub {
+  margin: 0;
+  font-size: clamp(.95rem, 1.1vw, 1.08rem);
+  color: #5a7191;
+}
+
+/* ---------- logo bridge ---------- */
+.ps-bridge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 900px;
+  margin: 0 auto clamp(26px, 3.6vw, 44px);
+}
+
+.ps-logo-card {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(16px, 2vw, 26px) clamp(20px, 2.6vw, 40px);
+  background: #fff;
+  border: 1px solid #e3ecf7;
+  border-radius: 20px;
+  box-shadow: 0 14px 34px -18px rgba(10,37,64,.30), 0 2px 8px rgba(10,37,64,.04);
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.ps-logo-card:hover {
+  transform: translateY(-5px);
+  border-color: #cfe2f8;
+  box-shadow: 0 26px 52px -22px rgba(10,37,64,.36);
+}
+.ps-logo-card img {
+  display: block;
+  height: clamp(30px, 3.6vw, 46px);
+  width: auto;
+  max-width: clamp(120px, 20vw, 240px);
+  object-fit: contain;
+}
+.ps-card-cap {
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #7b93b5;
+  white-space: nowrap;
+}
+.ps-wordmark {
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: .18em;
+  font-size: clamp(14px, 1.6vw, 18px);
+  color: #0a2540;
+}
+
+/* the animated connector */
+.ps-link {
+  position: relative;
+  flex: 1 1 120px;
+  min-width: 70px;
+  max-width: 230px;
+  height: 2px;
+  margin: 0 clamp(16px, 3vw, 40px);
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(74,157,255,.22), rgba(25,211,143,.22));
+}
+.ps-link::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, #4a9dff 30%, #19d38f 70%, transparent);
+  background-size: 200% 100%;
+  animation: psFlow 3s linear infinite;
+}
+@keyframes psFlow {
+  from { background-position: 160% 0; }
+  to   { background-position: -160% 0; }
+}
+
+/* travelling light dots */
+.ps-link i {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 8px; height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: #4a9dff;
+  box-shadow: 0 0 12px rgba(74,157,255,.95), 0 0 26px rgba(74,157,255,.5);
+  opacity: 0;
+  z-index: 2;
+  animation: psTravel 3.4s linear infinite;
+}
+.ps-link i:nth-child(2) {
+  background: #19d38f;
+  box-shadow: 0 0 12px rgba(25,211,143,.95), 0 0 26px rgba(25,211,143,.5);
+  animation-delay: 1.15s;
+}
+.ps-link i:nth-child(3) { animation-delay: 2.3s; }
+@keyframes psTravel {
+  0%   { left: 0%; opacity: 0; transform: scale(.6); }
+  10%  { opacity: 1; transform: scale(1); }
+  90%  { opacity: 1; }
+  100% { left: calc(100% - 8px); opacity: 0; transform: scale(.9); }
+}
+
+/* pulsing link node */
+.ps-node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(46px, 5.4vw, 62px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(140deg, #0c2b52, #164a85);
+  box-shadow:
+    0 14px 30px -10px rgba(10,37,64,.55),
+    0 0 0 6px rgba(255,255,255,.95),
+    0 0 0 7px rgba(74,157,255,.22);
+  z-index: 3;
+}
+.ps-node svg { width: 46%; height: 46%; }
+.ps-node::before,
+.ps-node::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(74,157,255,.55);
+  animation: psRing 3s ease-out infinite;
+  pointer-events: none;
+}
+.ps-node::after {
+  border-color: rgba(25,211,143,.5);
+  animation-delay: 1.5s;
+}
+@keyframes psRing {
+  from { transform: scale(1); opacity: .9; }
+  to   { transform: scale(2.05); opacity: 0; }
+}
+
+/* ---------- copy below ---------- */
+.ps-copy {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+.ps-copy p {
+  margin: 0 0 18px;
+  font-size: clamp(.98rem, 1.05vw, 1.08rem);
+  line-height: 1.68;
+  color: #43597a;
+}
+.ps-copy p strong { color: #0a2540; }
+.ps-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 26px;
+}
+.ps-tags span {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.92);
+  border: 1px solid #dbe7f6;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #33507a;
+  box-shadow: 0 2px 8px rgba(10,37,64,.05);
+}
+
+/* ---------- entrance animation ---------- */
+.partner-section .ps-anim { opacity: 0; }
+.partner-section.is-in .ps-anim {
+  animation: psUp .85s cubic-bezier(.16,.84,.28,1) both;
+}
+.partner-section.is-in .ps-from-left  { animation-name: psFromLeft;  animation-delay: .05s; }
+.partner-section.is-in .ps-from-right { animation-name: psFromRight; animation-delay: .15s; }
+.partner-section.is-in .ps-anim.d1 { animation-delay: .15s; }
+.partner-section.is-in .ps-anim.d2 { animation-delay: .28s; }
+.partner-section.is-in .ps-anim.d3 { animation-delay: .40s; }
+.partner-section .ps-done { animation: none !important; opacity: 1 !important; }
+
+@keyframes psUp {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes psFromLeft {
+  from { opacity: 0; transform: translateX(-46px) scale(.96); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes psFromRight {
+  from { opacity: 0; transform: translateX(46px) scale(.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 640px) {
+  .ps-logo-card { padding: 12px 14px; border-radius: 14px; gap: 7px; }
+  .ps-card-cap { font-size: 9px; letter-spacing: .1em; }
+  .ps-link { margin: 0 10px; min-width: 34px; }
+  .ps-node {
+    width: 40px;
+    box-shadow:
+      0 10px 22px -8px rgba(10,37,64,.55),
+      0 0 0 4px rgba(255,255,255,.95),
+      0 0 0 5px rgba(74,157,255,.22);
+  }
+}
+@media (max-width: 420px) {
+  .ps-card-cap { display: none; }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ps-blob, .ps-link::before, .ps-link i,
+  .ps-node::before, .ps-node::after, .ps-chip .dot { animation: none !important; }
+  .partner-section .ps-anim { opacity: 1 !important; animation: none !important; }
+}
+
+.partner-section {
+  padding: clamp(26px, 4vh, 46px) 0;
+}
+
+/* --- heading --- */
+.partner-head {
+  margin: 0 auto clamp(14px, 2.2vh, 22px);
+  max-width: 760px;
+}
+.ps-chip { padding: 5px 12px; font-size: 10px; }
+.partner-head h2 {
+  margin: 10px 0 6px;
+  font-size: clamp(1.35rem, 2.2vw, 2.05rem);
+}
+.ps-sub { font-size: clamp(.86rem, .95vw, .96rem); }
+
+/* --- logo bridge --- */
+.ps-bridge { margin: 0 auto clamp(14px, 2.2vh, 22px); }
+
+.ps-logo-card {
+  padding: clamp(10px, 1.2vw, 16px) clamp(16px, 2vw, 26px);
+  gap: 6px;
+  border-radius: 16px;
+}
+.ps-logo-card img { height: clamp(24px, 2.6vw, 34px); }
+.ps-card-cap { font-size: 9px; letter-spacing: .11em; }
+.ps-wordmark { font-size: clamp(12px, 1.2vw, 15px); }
+
+.ps-link { height: 2px; margin: 0 clamp(12px, 2vw, 28px); }
+.ps-node {
+  width: clamp(34px, 3.6vw, 46px);
+  box-shadow:
+    0 10px 22px -8px rgba(10,37,64,.5),
+    0 0 0 4px rgba(255,255,255,.95),
+    0 0 0 5px rgba(74,157,255,.22);
+}
+
+/* --- copy --- */
+.ps-copy { max-width: 820px; }
+.ps-copy p {
+  margin: 0 0 12px;
+  font-size: clamp(.9rem, .95vw, 1rem);
+  line-height: 1.55;
+}
+.ps-tags { gap: 6px; margin-bottom: 16px; }
+.ps-tags span { padding: 5px 11px; font-size: 11.5px; }
+.ps-copy .btn { padding: 9px 20px; font-size: .88rem; }
+
+/* --- phones --- */
+@media (max-width: 640px) {
+  .partner-section { padding: 24px 0; }
+  .partner-head h2 { font-size: 1.22rem; }
+  .ps-sub { font-size: .84rem; }
+  .ps-copy p { font-size: .88rem; }
+  .ps-tags span { font-size: 11px; padding: 4px 10px; }
+}
+
+/* on very short screens, drop the extra line so it stays compact */
+@media (max-height: 620px) {
+  .ps-sub { display: none; }
+}
 </style>
 </head>
 <body class="pg-home">
@@ -646,6 +1030,91 @@ footer.footer,
 
     </div>
   </section>
+
+  <!-- ============ PARTNERSHIP SECTION (NEW) ============ -->
+<!-- ============ PARTNERSHIP SECTION ============ -->
+<section class="partner-section" id="partnership" aria-labelledby="partnerTitle">
+  <span class="ps-blob ps-blob-a" aria-hidden="true"></span>
+  <span class="ps-blob ps-blob-b" aria-hidden="true"></span>
+
+  <div class="container">
+
+    <div class="partner-head">
+      <span class="ps-chip ps-anim"><span class="dot"></span> New global partnership</span>
+      <h2 id="partnerTitle" class="ps-anim d1">Teknomen <span class="ps-x">&times;</span> Unionspin Ltd</h2>
+      <p class="ps-sub ps-anim d2">Now integrated — global textile machinery expertise, delivered locally.</p>
+    </div>
+
+    <div class="ps-bridge">
+      <div class="ps-logo-card ps-anim ps-from-left">
+        <img src="Weblogo.png" alt="Teknomen (Pvt) Ltd" width="1254" height="327">
+        <span class="ps-card-cap">Pakistan · Engineering &amp; support</span>
+      </div>
+
+      <div class="ps-link" aria-hidden="true">
+        <i></i><i></i><i></i>
+        <span class="ps-node">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+        </span>
+      </div>
+
+      <div class="ps-logo-card ps-anim ps-from-right">
+        <!-- put the Unionspin logo file here (e.g. Client Logos/unionspin.png).
+             If the file is missing, a styled text wordmark is shown instead. -->
+        <img src="union.png" alt="Unionspin Ltd"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="ps-wordmark" style="display:none">UNIONSPIN</span>
+        <span class="ps-card-cap">Global · Products &amp; IoT</span>
+      </div>
+    </div>
+
+    <div class="ps-copy">
+      <p class="ps-anim d1">We are now integrated with <strong>Unionspin</strong> — a textile machinery supplier providing spinning machine spare parts, spindle monitoring systems and industrial IoT solutions. Together we pair their global product platform with Teknomen&rsquo;s local engineering, installation and lifetime support.</p>
+      <div class="ps-tags ps-anim d2">
+        <span>Spinning machine spare parts</span>
+        <span>Spindle monitoring systems</span>
+        <span>Industrial IoT solutions</span>
+      </div>
+      <a class="btn btn-dark ps-anim d3" href="https://unionspin.com/" target="_blank" rel="noopener">
+        Visit unionspin.com
+        <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var sec = document.getElementById('partnership');
+      if (!sec) return;
+
+      function reveal() { sec.classList.add('is-in'); }
+
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { reveal(); io.unobserve(sec); }
+          });
+        }, { threshold: 0.22 });
+        io.observe(sec);
+      } else {
+        reveal();
+      }
+      /* safety net: never leave content hidden */
+      setTimeout(reveal, 2500);
+
+      /* free up transforms after the entrance so hover effects work */
+      sec.querySelectorAll('.ps-anim').forEach(function (el) {
+        el.addEventListener('animationend', function () {
+          el.classList.add('ps-done');
+        }, { once: true });
+      });
+    })();
+  </script>
+</section>
 
   <!-- ============ CLIENTS ============ -->
   <section class="logos-section" id="clients">
@@ -908,35 +1377,8 @@ footer.footer,
   </div>
 </section>
 
-  <!-- ============ DARK: STATS + PROCESS ============ -->
-  <section class="section dark" id="process">
-    <div class="dark-glow" aria-hidden="true"></div>
-    <div class="bobbin-stage" id="bobbin3d" aria-hidden="true"></div>
-    <div class="container">
-      <div class="sec-head reveal">
-        <p class="kicker">How we work</p>
-        <h2>From site survey to support for the life of the system.</h2>
-      </div>
 
-      <div class="stats">
-        <div class="stat reveal"><strong><span data-count="150">150</span>+</strong><span>Projects delivered</span></div>
-        <div class="stat reveal"><strong><span data-count="18">18</span></strong><span>Client mills &amp; groups</span></div>
-        <div class="stat reveal"><strong><span data-count="8">8</span></strong><span>Product lines</span></div>
-        <div class="stat reveal"><strong><span data-count="1992" data-from="1990">1992</span></strong><span>In business since</span></div>
-      </div>
 
-      <div class="process" id="processTrack">
-        <div class="process-line" aria-hidden="true"><i id="processFill"></i></div>
-        <ol>
-          <li class="reveal"><span class="step-dot">1</span><h3>Site survey</h3><p>We visit the plant, find the bottleneck and record every constraint before proposing anything.</p></li>
-          <li class="reveal"><span class="step-dot">2</span><h3>Design</h3><p>Schematics, control logic, bill of materials and wiring diagrams, reviewed with your team.</p></li>
-          <li class="reveal"><span class="step-dot">3</span><h3>Build &amp; test</h3><p>Panels built in our workshop, PCBs assembled in-house, every unit tested under load.</p></li>
-          <li class="reveal"><span class="step-dot">4</span><h3>Commission</h3><p>Installation, calibration, operator training and as-built documentation on handover.</p></li>
-          <li class="reveal"><span class="step-dot">5</span><h3>Support</h3><p>Preventive maintenance, spare parts, remote diagnostics and upgrades.</p></li>
-        </ol>
-      </div>
-    </div>
-  </section>
 
   <!-- ============ SERVICES ============ -->
 <section class="section" id="services">
@@ -1035,6 +1477,38 @@ footer.footer,
     </div>
   </div>
 </section>
+
+  <!-- ============ DARK: STATS + PROCESS ============ -->
+  <section class="section dark" id="process">
+    <div class="dark-glow" aria-hidden="true"></div>
+    <div class="bobbin-stage" id="bobbin3d" aria-hidden="true"></div>
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="kicker">How we work</p>
+        <h2>From site survey to support for the life of the system.</h2>
+      </div>
+
+      <div class="stats">
+        <div class="stat reveal"><strong><span data-count="150">150</span>+</strong><span>Projects delivered</span></div>
+        <div class="stat reveal"><strong><span data-count="18">18</span></strong><span>Client mills &amp; groups</span></div>
+        <div class="stat reveal"><strong><span data-count="8">8</span></strong><span>Product lines</span></div>
+        <div class="stat reveal"><strong><span data-count="1992" data-from="1990">1992</span></strong><span>In business since</span></div>
+      </div>
+
+      <div class="process" id="processTrack">
+        <div class="process-line" aria-hidden="true"><i id="processFill"></i></div>
+        <ol>
+          <li class="reveal"><span class="step-dot">1</span><h3>Site survey</h3><p>We visit the plant, find the bottleneck and record every constraint before proposing anything.</p></li>
+          <li class="reveal"><span class="step-dot">2</span><h3>Design</h3><p>Schematics, control logic, bill of materials and wiring diagrams, reviewed with your team.</p></li>
+          <li class="reveal"><span class="step-dot">3</span><h3>Build &amp; test</h3><p>Panels built in our workshop, PCBs assembled in-house, every unit tested under load.</p></li>
+          <li class="reveal"><span class="step-dot">4</span><h3>Commission</h3><p>Installation, calibration, operator training and as-built documentation on handover.</p></li>
+          <li class="reveal"><span class="step-dot">5</span><h3>Support</h3><p>Preventive maintenance, spare parts, remote diagnostics and upgrades.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+
 
   <!-- ============ ABOUT ============ -->
   <section class="section section-tint" id="about">
